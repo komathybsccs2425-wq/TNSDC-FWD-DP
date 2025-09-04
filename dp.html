@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Komathy S — Fullstack Developer</title>
+  <style>
+    :root{
+      --bg-deep-1: #0a0f1e;
+      --bg-deep-2: #1c0a2f;
+      --bg-deep-3: #0b1a33;
+      --accent-teal: #48E0C7;
+      --accent-soft: #A88BFF;
+      --muted-text: #E7F7FB;
+      --card-bg: rgba(255,255,255,0.03);
+      --glass-strong: rgba(255,255,255,0.09);
+      --max-width: 1200px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Poppins", sans-serif;
+      color:var(--muted-text);
+      background: linear-gradient(120deg, var(--bg-deep-1), var(--bg-deep-2), var(--bg-deep-3));
+      overflow-x:hidden;
+    }
+
+    body::after{
+      content:"";
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(rgba(72,224,199,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,139,255,0.02) 1px, transparent 1px);
+      background-size: 46px 46px, 46px 46px;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    header{
+      position:fixed; top:0; left:0; right:0;
+      height:68px; display:flex; align-items:center; justify-content:space-between;
+      padding:0 28px; z-index:40;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:600; color:var(--accent-teal);}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,var(--accent-teal),var(--accent-soft));}
+    nav ul{list-style:none;display:flex;gap:16px;align-items:center}
+    nav a{
+      color:var(--muted-text); text-decoration:none; font-weight:500;
+      padding:8px 10px; border-radius:8px; transition:all .18s ease;
+      font-size:14px;
+    }
+    nav a:hover{ color:var(--accent-teal); transform:translateY(-2px) }
+
+    section{
+      min-height:100vh; padding:110px 24px 80px; display:flex; align-items:center; justify-content:center;
+      gap:28px; flex-direction:column;
+      max-width:var(--max-width); margin:0 auto;
+    }
+    .container{ width:100%; max-width:var(--max-width); padding:0 20px; }
+    .card{ width:100%; background:var(--card-bg); border-radius:12px; padding:26px; }
+
+    h2{ margin-bottom:18px; font-size:26px; color:var(--accent-teal); }
+    p{ line-height:1.6; margin-bottom:10px; }
+
+    /* HERO */
+    .hero{ text-align:center; }
+    .hero h1{ font-size: clamp(32px, 6vw, 56px); margin-bottom:10px; }
+    .hero .subtitle{ font-size:18px; margin-bottom:18px; opacity:0.95; }
+    .typing{ color:var(--accent-teal); font-weight:600; font-size:18px; min-height:26px; margin-bottom:22px; }
+    .cta-row{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+    .btn{
+      padding:12px 18px; border-radius:10px; border:none; cursor:pointer; font-weight:600;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-soft));
+      color:#04101a; box-shadow: 0 8px 30px rgba(10,12,30,0.35);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn.secondary{ background: transparent; color:var(--muted-text); border:1px solid rgba(255,255,255,0.06); }
+    .btn:hover{ transform: translateY(-6px); }
+
+    /* About */
+    .about .lead{ font-size:18px; line-height:1.7; margin-bottom:12px }
+    .pill{ background: rgba(168,139,255,0.06); padding:8px 12px; border-radius:999px; font-weight:600; font-size:14px; margin:4px; display:inline-block; }
+
+    /* Skills */
+    .skills-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:18px }
+    .skill h4{ font-size:15px; margin-bottom:8px; }
+    .progress{ height:10px; background:rgba(255,255,255,0.03); border-radius:999px; overflow:hidden }
+    .progress > span{ display:block; height:100%; width:0%; border-radius:inherit;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-soft)); transition: width 1.6s ease; }
+
+    /* Experience */
+    .exp-item h5{ font-size:15px; color:var(--accent-teal); margin-bottom:6px }
+
+    /* Projects */
+    .projects-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:14px }
+    .project-card{ background:var(--glass-strong); border-radius:10px; padding:18px; }
+    .project-card h4{ margin-bottom:8px; }
+
+    /* Achievements */
+    .achievements ul{ list-style:none; display:flex; flex-direction:column; gap:10px; margin-top:12px }
+
+    /* Testimonials */
+    .testimonials-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:12px }
+    .testimonial{ padding:16px; border-radius:10px; background:var(--glass-strong); font-style:italic; }
+
+    /* Contact */
+    .contact-form{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:12px }
+    .contact-form input, .contact-form textarea{
+      padding:12px; border-radius:8px; border:none; background:rgba(255,255,255,0.03); color:var(--muted-text)
+    }
+    .contact-form textarea{ grid-column: span 2; min-height:120px; resize:vertical }
+    .contact .submit{ grid-column:span 2; display:flex; justify-content:center }
+
+    /* Reveal */
+    .reveal{ opacity:0; transform: translateY(26px); transition: all 700ms ease; }
+    .reveal.visible{ opacity:1; transform: translateY(0) }
+
+    footer{ padding:32px 20px; text-align:center; color:rgba(231,247,251,0.7); margin-top:30px }
+
+    @media (max-width:880px){
+      .contact-form{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span><span>Komathy S</span></div>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero container">
+      <div class="card reveal">
+        <h1>Hi — I'm <span style="color:var(--accent-teal)">Komathy S</span></h1>
+        <div class="subtitle">Fullstack Developer passionate about building scalable and user-friendly web apps</div>
+        <div class="typing" id="typeTarget"></div>
+        <div class="cta-row">
+          <a class="btn" href="#projects">See Projects</a>
+          <a class="btn secondary" href="#contact">Hire me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about container">
+      <div class="card reveal">
+        <h2>About Me</h2>
+        <p class="lead">
+          I am a dedicated Fullstack Developer with experience in designing, developing, and deploying modern web applications.
+          I focus on writing clean, maintainable code and ensuring applications are both performant and visually engaging.
+        </p>
+        <p>
+          My journey in tech began with curiosity about how websites worked, and it grew into a strong passion for building digital
+          products that make life easier. I enjoy working across the stack — from intuitive user interfaces to secure server-side APIs.
+        </p>
+        <div>
+          <span class="pill">Frontend: React • Next.js • Tailwind</span>
+          <span class="pill">Backend: Node.js • Express • Django</span>
+          <span class="pill">Databases: MongoDB • MySQL • PostgreSQL</span>
+          <span class="pill">Tools: Git • Docker • Figma • Postman</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills container">
+      <div class="card reveal">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill"><h4>Frontend Development</h4><p>Building responsive and interactive interfaces with React, Next.js, and modern CSS frameworks.</p><div class="progress"><span data-width="90%"></span></div></div>
+          <div class="skill"><h4>Backend Development</h4><p>Designing RESTful APIs, authentication, and business logic using Node.js and Express.</p><div class="progress"><span data-width="85%"></span></div></div>
+          <div class="skill"><h4>Database Management</h4><p>Working with relational (MySQL, PostgreSQL) and NoSQL (MongoDB) databases efficiently.</p><div class="progress"><span data-width="80%"></span></div></div>
+          <div class="skill"><h4>DevOps & Deployment</h4><p>Containerization, CI/CD pipelines, and deploying apps on cloud platforms like AWS and Vercel.</p><div class="progress"><span data-width="75%"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="experience container">
+      <div class="card reveal">
+        <h2>Experience</h2>
+        <div class="exp-item"><h5>Fullstack Intern — XYZ Tech (2024)</h5><p>Worked on developing dashboards and integrated real-time APIs for analytics using React and Node.js.</p></div>
+        <div class="exp-item"><h5>Freelance Developer (2023 – Present)</h5><p>Delivered multiple client projects including business websites, portfolio apps, and e-commerce platforms.</p></div>
+        <div class="exp-item"><h5>Open Source Contributor</h5><p>Contributed bug fixes and documentation improvements to GitHub projects in the web development community.</p></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="projects container">
+      <div class="card reveal">
+        <h2>Selected Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card"><h4>DevConnect</h4><p>A social platform for developers to share code snippets, collaborate on projects, and host blogs. Built using MERN stack with JWT authentication.</p></article>
+          <article class="project-card"><h4>ShopEase</h4><p>A complete e-commerce solution with product search, cart, secure payments, and admin dashboard. Developed with React, Node.js, and MongoDB.</p></article>
+          <article class="project-card"><h4>TaskFlow</h4><p>A project management app with team collaboration, Kanban boards, and real-time updates using WebSockets. Built using Next.js and PostgreSQL.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="achievements container">
+      <div class="card reveal">
+        <h2>Achievements</h2>
+        <ul>
+          <li>Winner — Hackathon 2024 for building a cloud-based collaboration tool</li>
+          <li>Published a research paper on Secure Web Applications in IEEE conference</li>
+          <li>Best Student Developer Award in University TechFest 2023</li>
+          <li>Consistently ranked in top 5% on HackerRank coding challenges</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials container">
+      <div class="card reveal">
+        <h2>Testimonials</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial">"Komathy is a fast learner who delivers professional-quality work on time. Her attention to detail is impressive." — Mentor</div>
+          <div class="testimonial">"A great team player with excellent problem-solving skills. She transformed our project idea into a functional product." — Teammate</div>
+          <div class="testimonial">"Her web solutions are user-friendly and scalable. We enjoyed working with her." — Client</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact container">
+      <div class="card reveal">
+        <h2>Contact</h2>
+        <p>If you'd like to collaborate, hire me, or simply have a chat about technology — feel free to reach out!</p>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent (demo only)')">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Your email" required />
+          <textarea placeholder="Your message..." required></textarea>
+          <div class="submit"><button type="submit" class="btn">Send</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 Komathy S • Fullstack Developer</footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    // Typing effect
+    (function(){
+      const el=document.getElementById('typeTarget');
+      const phrases=["Fullstack Developer","React • Node • Databases","I build usable products"];
+      let p=0,i=0,fwd=true;
+      function tick(){
+        el.textContent=phrases[p].slice(0,i);
+        if(fwd){ if(i<phrases[p].length){i++;setTimeout(tick,60)} else{fwd=false;setTimeout(tick,900)} }
+        else { if(i>0){i--;setTimeout(tick,30)} else{fwd=true;p=(p+1)%phrases.length;setTimeout(tick,300)} }
+      }
+      tick();
+    })();
+
+    // Reveal + skills
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          if(e.target.id==="skills"){
+            document.querySelectorAll('.progress > span').forEach(s=>s.style.width=s.dataset.width);
+          }
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.2});
+    document.querySelectorAll('section .card').forEach(c=>io.observe(c));
+  </script>
+</body>
+</html>
